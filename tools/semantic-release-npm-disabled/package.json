@@ -1,0 +1,11 @@
+{
+  "name": "@semantic-release/npm",
+  "version": "14.0.0",
+  "description": "Local disabled replacement for the unused npm publishing plugin",
+  "type": "module",
+  "exports": "./index.js",
+  "license": "MIT",
+  "peerDependencies": {
+    "semantic-release": ">=20.1.0"
+  }
+}
