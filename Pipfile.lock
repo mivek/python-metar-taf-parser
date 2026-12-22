@@ -300,11 +300,12 @@
         },
         "docutils": {
             "hashes": [
-                "sha256:21486ae730e4ca9f622677b1412b879af1791efcfba517e4c6f60be543fc8cdd",
-                "sha256:bd772e4aca73aff037958d44f2be5229ded4c09927fcf8690c577b66234d6ceb"
+                "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4",
+                "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622"
             ],
+            "index": "pypi",
             "markers": "python_version >= '3.9'",
-            "version": "==0.22.3"
+            "version": "==0.23.1"
         },
         "id": {
             "hashes": [
