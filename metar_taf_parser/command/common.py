@@ -81,7 +81,7 @@ class MainVisibilityCommand:
 
 
 class WindCommand:
-    regex = r'^(VRB|000|[0-3]\d{2})(\d{2})G?(\d{2,3})?(KT|MPS|KM\/H)?'
+    regex = r'^(VRB|000|[0-3]\d{2})(\d{3}(?=G|KT|MPS|KM\/H)|\d{2})G?(\d{2,3})?(KT|MPS|KM\/H)?'
 
     def __init__(self):
         self._pattern = re.compile(WindCommand.regex)
@@ -127,7 +127,7 @@ class WindVariationCommand:
 
 
 class WindShearCommand:
-    regex = r'^WS(\d{3})\/(\w{3})(\d{2})G?(\d{2,3})?(KT|MPS|KM\/H)'
+    regex = r'^WS(\d{3})\/(\w{3})(\d{3}(?=G|KT|MPS|KM\/H)|\d{2})G?(\d{2,3})?(KT|MPS|KM\/H)'
 
     def __init__(self):
         self._pattern = re.compile(WindShearCommand.regex)
