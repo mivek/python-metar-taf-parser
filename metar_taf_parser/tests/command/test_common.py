@@ -83,6 +83,24 @@ class CommonTestCase(unittest.TestCase):
         self.assertEqual(15, wind.gust)
         self.assertEqual('KT', wind.unit)
 
+    def test_wind_command_parse_speed_3_digits(self):
+        command = WindCommand()
+
+        wind = command.parse_wind('240105KT')
+        self.assertEqual(240, wind.degrees)
+        self.assertEqual(105, wind.speed)
+        self.assertIsNone(wind.gust)
+        self.assertEqual('KT', wind.unit)
+
+    def test_wind_command_parse_speed_and_gusts_3_digits(self):
+        command = WindCommand()
+
+        wind = command.parse_wind('240105G130KT')
+        self.assertEqual(240, wind.degrees)
+        self.assertEqual(105, wind.speed)
+        self.assertEqual(130, wind.gust)
+        self.assertEqual('KT', wind.unit)
+
     def test_parse_wind_command_parse_wind_variable(self):
         command = WindCommand()
 
@@ -184,6 +202,13 @@ class CommonTestCase(unittest.TestCase):
         command.execute(metar, 'VV002')
         self.assertEqual(200, metar.vertical_visibility)
         self.assertEqual(LengthUnit.FEET, metar.vertical_visibility_unit)
+
+    def test_wind_shear_command_speed_3_digits(self):
+        command = WindShearCommand()
+        self.assertTrue(command.can_parse('WS020/240105KT'))
+        ws = command.parse_wind_shear('WS020/240105KT')
+        self.assertEqual(240, ws.degrees)
+        self.assertEqual(105, ws.speed)
 
     def test_wind_shear_command_sets_feet_unit(self):
         command = WindShearCommand()
