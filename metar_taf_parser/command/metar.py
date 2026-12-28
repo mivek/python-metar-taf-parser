@@ -136,7 +136,8 @@ class RunwayCommand:
 
 
 class TemperatureCommand:
-    regex = r'^(M?\d{2})/(M?\d{2})$'
+    # A missing dew point may be left blank (04/) or marked with slashes (23///).
+    regex = r'^(M?\d{2})/(?:(M?\d{2})|//)?$'
 
     def __init__(self):
         self._pattern = re.compile(TemperatureCommand.regex)
@@ -147,7 +148,7 @@ class TemperatureCommand:
     def execute(self, metar: Metar, input: str):
         matches = self._pattern.search(input).groups()
         metar.temperature = converter.convert_temperature(matches[0])
-        metar.dew_point = converter.convert_temperature(matches[1])
+        metar.dew_point = converter.convert_temperature(matches[1]) if matches[1] is not None else None
 
 
 class CommandSupplier:
