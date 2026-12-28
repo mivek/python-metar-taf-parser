@@ -229,6 +229,19 @@ class MetarParserTestCase(unittest.TestCase):
         self.assertEqual(1031, metar.altimeter)
         self.assertTrue(metar.nosig)
 
+    @parameterized.expand([
+        ('DAAT 151200Z VRB04KT CAVOK 23/// Q1026', 23, None, 1026),
+        ('KJFK 010000Z AUTO 00000KT 10SM 04/ A2992', 4, None, 1013),
+        ('LFPG 212030Z 03003KT CAVOK M02/// Q1031', -2, None, 1031),
+        ('LFPG 212030Z 03003KT CAVOK M02/M05 Q1031', -2, -5, 1031),
+    ])
+    def test_parse_temperature_group(self, report, temperature, dew_point, altimeter):
+        metar = MetarParser().parse(report)
+
+        self.assertEqual(temperature, metar.temperature)
+        self.assertEqual(dew_point, metar.dew_point)
+        self.assertEqual(altimeter, metar.altimeter)
+
     def test_parse_altimeter_mercury(self):
         metar = MetarParser().parse('KTTN 051853Z 04011KT 9999 VCTS SN FZFG BKN003 OVC010 M02/M02 A3006')
 
